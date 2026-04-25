@@ -1,0 +1,14 @@
+{
+  "name": "pi-codex-tools",
+  "version": "0.1.0",
+  "description": "Pi tools backed by short-lived Codex CLI sessions",
+  "type": "module",
+  "keywords": ["pi-package", "pi", "codex", "tools"],
+  "dependencies": {
+    "typebox": "^1.0.0"
+  },
+  "pi": {
+    "extensions": ["./extensions/codex-tools.ts"],
+    "skills": ["./skills"]
+  }
+}
