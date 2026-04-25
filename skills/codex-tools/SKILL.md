@@ -1,3 +1,8 @@
+---
+name: codex-tools
+description: Provides guidance for using pi-codex-tools: evidence-first web_search_codex and web_fetch_codex, plus Codex-backed apply_patch_codex and codex_task. Use when searching/fetching external web evidence or delegating bounded work to Codex CLI.
+---
+
 # Codex-backed Pi tools
 
 Use these tools when Pi should use deterministic web evidence and/or ask a short-lived Codex session to perform a task.
