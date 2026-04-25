@@ -26,13 +26,52 @@ which codex
 codex --help
 ```
 
-## Install
+## Install / enable in Pi
 
 From the package directory:
 
 ```bash
 npm install
+```
+
+Enable globally for all Pi sessions:
+
+```bash
+pi install .
+```
+
+Enable only for the current project/repository:
+
+```bash
 pi install -l .
+```
+
+Check that Pi sees the package:
+
+```bash
+pi list
+```
+
+Expected global install output includes something like:
+
+```text
+User packages:
+  ../../code/tools/pi-codex
+    /absolute/path/to/pi-codex
+```
+
+If Pi is already running, reload extensions/resources:
+
+```text
+/reload
+```
+
+Or restart Pi.
+
+You can also run without installing, for a one-off test:
+
+```bash
+pi -e ./extensions/codex-tools.ts
 ```
 
 Or copy the extension manually:
