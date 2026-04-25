@@ -1,6 +1,6 @@
 # pi-codex-tools
 
-Pi tools backed by short-lived Codex CLI sessions.
+Pi tools backed by deterministic web evidence and short-lived Codex CLI sessions.
 
 ## Tools
 
@@ -9,7 +9,7 @@ Pi tools backed by short-lived Codex CLI sessions.
 - `apply_patch_codex`
 - `codex_task`
 
-These tools do not directly call Codex internal tool APIs. They spawn a Codex CLI session and ask Codex to perform a bounded task, returning JSON.
+The web tools are evidence-first: they fetch/search deterministically, then optionally use Codex only to summarize the returned evidence. The coding tools spawn Codex CLI sessions for bounded tasks. These tools do not directly call Codex internal private tool APIs.
 
 ## Requirements
 
@@ -17,6 +17,7 @@ These tools do not directly call Codex internal tool APIs. They spawn a Codex CL
 - `codex`
 - Node.js
 - Codex already authenticated
+- Optional: `BRAVE_SEARCH_API_KEY` for Brave Search API results. Without it, `web_search_codex` falls back to DuckDuckGo HTML search.
 
 Check:
 
@@ -57,7 +58,7 @@ pi --tools read,write,edit,bash,web_search_codex,web_fetch_codex,apply_patch_cod
 
 ## Debugging
 
-Tool runs write debug logs to the system temp directory:
+Codex subprocess runs write debug logs to the system temp directory:
 
 ```text
 /tmp/pi-codex-tools/
@@ -73,7 +74,9 @@ Each log contains:
 
 ## Notes
 
-This package intentionally starts with `codex exec --json` because it is simple.
+`web_search_codex` uses Brave Search API when `BRAVE_SEARCH_API_KEY` is set, otherwise DuckDuckGo HTML search. `web_fetch_codex` performs a real HTTP fetch and extracts text/markdown with Readability/Turndown. Codex summarization is optional and must use only the deterministic evidence.
+
+The coding-agent tools intentionally start with `codex exec --json` because it is simple.
 
 A future version can use `codex app-server` for:
 
@@ -110,6 +113,8 @@ Expected behavior:
 
 ```json
 {
+  "ok": true,
+  "provider": "brave or duckduckgo-html",
   "results": [
     {
       "title": "...",
@@ -135,11 +140,17 @@ Expected behavior:
 
 ```json
 {
+  "ok": true,
   "url": "https://example.com",
-  "title": "...",
-  "text": null,
-  "markdown": null,
-  "summary": "..."
+  "final_url": "https://example.com/",
+  "status": 200,
+  "content_type": "text/html",
+  "title": "Example Domain",
+  "text": "...",
+  "markdown": "...",
+  "raw_text": "...",
+  "summary": "... or null",
+  "error": null
 }
 ```
 
@@ -234,20 +245,24 @@ The parser handles fenced JSON:
 
 but not all malformed JSON. Keep prompts strict.
 
-### 3. `web_fetch_codex` depends on Codex actually having web/fetch ability
+### 3. Some pages cannot be fetched with plain HTTP
 
-This tool assumes the local Codex environment has web search or browsing configured. If Codex cannot browse, the tool should return an error JSON.
+`web_fetch_codex` is deterministic and honest: if a site blocks HTTP clients, redirects forever, requires JavaScript, or requires login, it returns `ok:false` instead of inventing content. A future version can add a Playwright/browser fallback for JS-heavy pages.
 
-### 4. `apply_patch_codex` is agentic, not direct
+### 4. Codex summaries are derived, not source of truth
+
+For `web_search_codex` and `web_fetch_codex`, use returned raw results/text/markdown as source evidence. Codex summaries are convenience summaries only.
+
+### 5. `apply_patch_codex` is agentic, not direct
 
 For deterministic patch application, a native Pi `apply_patch` tool is better. This one asks Codex to apply the patch.
 
-### 5. Approval policy
+### 6. Approval policy
 
 MVP uses:
 
 ```text
---approval-policy never
+--ask-for-approval never
 ```
 
 This prevents hanging on approval prompts. If Codex needs approval, it should fail rather than block forever.

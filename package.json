@@ -1,14 +1,30 @@
 {
   "name": "pi-codex-tools",
-  "version": "0.1.0",
-  "description": "Pi tools backed by short-lived Codex CLI sessions",
+  "version": "0.2.0",
+  "description": "Pi tools backed by deterministic web evidence and short-lived Codex CLI sessions",
   "type": "module",
-  "keywords": ["pi-package", "pi", "codex", "tools"],
+  "keywords": [
+    "pi-package",
+    "pi",
+    "codex",
+    "tools"
+  ],
   "dependencies": {
+    "@mozilla/readability": "^0.6.0",
+    "jsdom": "^29.0.2",
+    "turndown": "^7.2.4",
     "typebox": "^1.0.0"
   },
   "pi": {
-    "extensions": ["./extensions/codex-tools.ts"],
-    "skills": ["./skills"]
+    "extensions": [
+      "./extensions/codex-tools.ts"
+    ],
+    "skills": [
+      "./skills"
+    ]
+  },
+  "devDependencies": {
+    "@types/jsdom": "^28.0.1",
+    "@types/turndown": "^5.0.6"
   }
 }
