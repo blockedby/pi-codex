@@ -36,7 +36,7 @@ type RunCodexResult = {
 };
 
 const DEFAULT_TIMEOUT_MS = 120_000;
-const DEFAULT_CODEX_MODEL = "gpt-5.4-mini";
+const DEFAULT_CODEX_MODEL = "gpt-5.6-luna";
 const DEFAULT_USER_AGENT =
   "Mozilla/5.0 (X11; Linux x86_64) AppleWebKit/537.36 (KHTML, like Gecko) pi-codex-tools/0.2 Safari/537.36";
 
