@@ -1,6 +1,6 @@
 ---
 name: codex-tools
-description: "Provides guidance for using pi-codex-tools including evidence-first web_search_codex and web_fetch_codex, plus Codex-backed apply_patch_codex and codex_task. Use when searching or fetching external web evidence or delegating bounded work to Codex CLI."
+description: "Provides guidance for using pi-codex-tools including evidence-first web_search_codex and web_fetch_codex, plus Codex-backed apply_patch_codex and codex_task. Use for external web evidence; use Codex coding delegation only when the user explicitly requests Codex or codex_task."
 ---
 
 # Codex-backed Pi tools
@@ -51,7 +51,7 @@ For small direct edits, prefer Pi's native edit/write tools.
 
 ### codex_task
 
-Use this for bounded coding-agent tasks that benefit from a second agent.
+Use this only when the user explicitly asks to use Codex or `codex_task`.
 
 Good examples:
 - "Ask Codex to review this implementation."
@@ -69,7 +69,7 @@ Avoid using codex_task for:
 
 - Prefer Pi-native tools for local file reads, grep, simple edits, and shell commands.
 - Prefer web_search_codex and web_fetch_codex when external evidence is needed.
-- Prefer Codex-backed coding tools when Codex's own harness, patching, or repo reasoning is useful.
+- Use `codex_task` only when the user explicitly asks to use Codex or `codex_task`.
 - Keep Codex prompts bounded.
 - Ask Codex to return structured JSON.
 - Do not pass secrets unless the user explicitly requests it and the environment is trusted.

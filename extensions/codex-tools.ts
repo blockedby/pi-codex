@@ -239,9 +239,9 @@ export default function (pi: ExtensionAPI) {
     description:
       "Delegate a bounded coding task to Codex and return its final structured result.",
     promptSnippet:
-      "Use codex_task for larger coding tasks where a second Codex agent should work independently.",
+      "Use codex_task only when the user explicitly asks to use Codex or codex_task.",
     promptGuidelines: [
-      "Use codex_task for substantial debugging, implementation, review, migration, or test-fixing tasks.",
+      "Use codex_task only when the user explicitly asks to use Codex or codex_task.",
       "Do not use codex_task for simple file reads, simple edits, or ordinary shell commands.",
       "Always give codex_task a bounded task and ask it to summarize changed files and tests run."
     ],
